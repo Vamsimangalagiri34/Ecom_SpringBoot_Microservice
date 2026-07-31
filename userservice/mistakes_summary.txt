@@ -1,0 +1,34 @@
+User Service Project - Common Mistakes and Improvements
+====================================================
+
+1. Using Entity directly as API request/response
+   - Mistake: exposing JPA entities directly from controller.
+   - Improvement: introduced DTOs for request and response.
+
+2. Duplicate controller mappings
+   - Mistake: two POST mappings with the same path caused confusion.
+   - Improvement: separated endpoints into /register and /login.
+
+3. Business logic mixed into controller
+   - Mistake: controller handled too much logic.
+   - Improvement: moved business logic into service layer.
+
+4. No separation between mapping and business logic
+   - Mistake: entity conversion was embedded in the service/controller.
+   - Improvement: created a dedicated mapper class.
+
+5. Tight coupling to implementation
+   - Mistake: controller depended on a concrete service class.
+   - Improvement: introduced a service interface and implementation.
+
+6. Lack of clear DTO contract
+   - Mistake: API payloads were not structured and could change unexpectedly.
+   - Improvement: added RegisterRequestDto, LoginRequestDto, and UserResponseDto.
+
+7. Sensitive data exposure risk
+   - Mistake: returning full entity could expose internal fields.
+   - Improvement: response DTO can be tailored to hide sensitive data.
+
+8. Weak separation of concerns
+   - Mistake: persistence details and application logic were too close together.
+   - Improvement: repository handles data access, service handles business rules.

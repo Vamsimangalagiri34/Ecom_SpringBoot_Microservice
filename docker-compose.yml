@@ -1,0 +1,16 @@
+version:
+
+services:
+
+  user-service:
+    build:
+      context: ./userservice
+    container_name: user_service
+    ports:
+      - "7071:7071"
+    networks:
+      - ecom-network
+
+networks:
+    ecom-network:
+        driver: bridge
